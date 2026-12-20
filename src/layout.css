@@ -1,0 +1,1158 @@
+.status,
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 310px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty {
+  grid-column: 1/-1;
+}
+.empty svg,
+.status svg {
+  color: var(--accent);
+}
+.empty h2 {
+  color: var(--ink);
+}
+.spin {
+  animation: spin 1.3s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.offline {
+  background: var(--warn-soft);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.offline > svg {
+  color: var(--warn);
+}
+.offline span {
+  flex: 1;
+}
+.offline button {
+  text-decoration: underline;
+  font-weight: 650;
+  min-height: 32px;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.toastRegion {
+  position: fixed;
+  z-index: 11;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 28px);
+}
+.toast {
+  background: var(--toast);
+  color: var(--on-toast);
+  padding: 12px 22px;
+  min-height: 48px;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-md);
+  gap: 10px;
+  animation: rise var(--dur) var(--ease);
+}
+.toast span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast button {
+  margin: -6px -10px -6px 6px;
+  padding: 0 12px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  font-weight: 750;
+  color: inherit;
+  text-decoration: underline;
+}
+.toast button:focus-visible {
+  outline-color: currentColor;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .toast button:hover:not(:disabled) {
+    color: inherit;
+    background: #ffffff1f;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.skip {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.card.failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+}
+.card.failed > svg {
+  color: var(--warn);
+}
+.sk {
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.sk:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--surface-2) 85%, var(--ink) 4%) 50%,
+    transparent 70%
+  );
+  animation: shimmer 1.6s var(--ease) infinite;
+  transform: translateX(-100%);
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+.skHero {
+  min-height: var(--hero-h);
+  background: color-mix(in srgb, #125d61 55%, var(--surface));
+  border: 0;
+}
+.skMap {
+  min-height: var(--hero-h);
+  background: var(--surface-2);
+}
+.skHourly {
+  height: 330px;
+}
+.skDetails {
+  height: 300px;
+}
+.skDaily {
+  height: 470px;
+}
+.skShortcuts {
+  height: 160px;
+}
+.primary,
+.secondary {
+  border-radius: var(--radius-sm);
+  min-height: 42px;
+  font-weight: 650;
+  padding: 8px 16px;
+  font-size: var(--text-md);
+  border: 1px solid var(--field);
+}
+.primary,
+.primary svg {
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  border-color: var(--accent);
+}
+.primary svg {
+  background: none;
+}
+.secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+  }
+  .secondary:hover:not(:disabled) {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--field));
+  }
+}
+.primary:active:not(:disabled),
+.secondary:active:not(:disabled),
+.icon:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.primary:active:not(:disabled) {
+  background: var(--accent-strong);
+}
+.secondary:active:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+.secondary[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.primary:disabled,
+.secondary:disabled {
+  box-shadow: none;
+}
+.actions {
+  gap: 10px;
+}
+.actions svg {
+  width: 17px;
+}
+.wide {
+  width: 100%;
+  margin-top: 18px;
+}
+dialog {
+  width: min(480px, 94%);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  max-height: 85dvh;
+}
+[data-theme='dark'] dialog {
+  border: 1px solid var(--line);
+}
+/* ::backdrop does not inherit custom properties in every browser, so the scrim is spelled out
+   per theme. */
+dialog::backdrop {
+  background: #0b252373;
+  backdrop-filter: blur(4px);
+}
+[data-theme='dark'] dialog::backdrop {
+  background: #000000a6;
+}
+dialog[open] {
+  animation: rise var(--dur) var(--ease);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modalBody {
+  padding: 22px 24px 26px;
+}
+.modalBody > .between:first-child {
+  margin: 0 0 12px;
+}
+.summary {
+  gap: 14px;
+  font-size: var(--text-xl);
+  font-weight: 650;
+  margin: 12px 0;
+}
+.setting {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  font-weight: 600;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.setting input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.modalBody p,
+.reports p,
+.savedPlace p {
+  line-height: 1.65;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.modalBody form input,
+.reportBar input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--field);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.modalBody form input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+.savedGrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.savedPlace h2 {
+  overflow-wrap: anywhere;
+}
+.savedPlace .actions {
+  gap: 0;
+}
+.savedPlace {
+  display: flex;
+  flex-direction: column;
+}
+.savedPlace .coords {
+  min-height: 36px;
+  margin-top: 2px;
+}
+.savedPlace > button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  padding-top: 16px;
+  min-height: 56px;
+  font-weight: 650;
+}
+.savedPlace > .coords + button {
+  margin-top: 14px;
+}
+.savedPlace .coords .icon {
+  width: 32px;
+  height: 32px;
+}
+.savedPlace span {
+  gap: 10px;
+}
+.reportBar {
+  gap: 14px;
+  justify-content: flex-start;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.reportBar input {
+  width: auto;
+  padding: 8px 10px;
+  margin-left: 6px;
+}
+.reportBar > span,
+.reportBar label {
+  margin-left: auto;
+  color: var(--muted);
+}
+.reportTitle {
+  margin: 24px 0;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.reportTitle h2 {
+  font-size: 22px;
+}
+.reportTitle p {
+  margin-top: 6px;
+}
+.reportStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.reportStats > div {
+  background: var(--accent-soft);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.reportStats span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-ink);
+}
+.reportStats strong {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  font-variant-numeric: tabular-nums;
+}
+.reports .narrative {
+  font-size: var(--text-md);
+  margin: 22px 0;
+  color: var(--ink-2);
+}
+.tableWrap {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td {
+  font-variant-numeric: tabular-nums;
+}
+th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+  font-weight: 650;
+}
+.reports .source {
+  text-align: left;
+  margin-bottom: 0;
+}
+@media (max-width: 1160px) {
+  .wrap {
+    width: 94%;
+  }
+  :root {
+    --gap: 16px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
+  }
+  .card:not(.map) {
+    padding: 20px;
+  }
+  .stats div {
+    padding-left: 18px;
+  }
+  .day > button {
+    gap: 7px;
+  }
+  nav {
+    gap: 25px;
+  }
+  .tabs button {
+    padding: 0 12px;
+  }
+  .searchWrap {
+    width: 42%;
+  }
+  .current {
+    padding: 22px 23px 0;
+  }
+  .stats {
+    margin: 0 -23px;
+  }
+  .temp strong {
+    font-size: 75px;
+  }
+}
+@media (max-width: 980px) {
+  .brand {
+    font-size: 21px;
+  }
+  .brand img {
+    width: 39px;
+  }
+  .tools {
+    gap: 10px;
+  }
+  nav {
+    gap: 20px;
+  }
+  nav button {
+    gap: 5px;
+    font-size: var(--text-sm);
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  }
+  .hourly .head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hourly .tabs button {
+    padding: 0 8px;
+    font-size: var(--text-xs);
+    height: 26px;
+  }
+  .range {
+    margin-top: 12px;
+  }
+  .stats div {
+    text-align: center;
+    padding: 0;
+  }
+  .stats span {
+    justify-content: center;
+    font-size: var(--text-xs);
+    gap: 4px;
+  }
+  .stats b {
+    font-size: var(--text-lg);
+  }
+  .stats svg {
+    width: 15px;
+  }
+  .detailGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .day > button {
+    gap: 6px;
+    grid-template-columns: 1.3fr 30px 1fr 0.8fr 1fr 0.75fr 13px;
+    font-size: var(--text-sm);
+  }
+  .day > button span,
+  .day > button strong {
+    font-size: var(--text-md);
+  }
+  .searchWrap {
+    width: 44%;
+  }
+  .search input {
+    font-size: var(--text-sm);
+  }
+  .search {
+    gap: 6px;
+    padding: 0 11px;
+  }
+  .savedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reportStats > div {
+    padding: 13px;
+  }
+  .hour b {
+    font-size: var(--text-xs);
+  }
+}
+@media (max-width: 820px) {
+  /* Phones and small tablets: the same nav element becomes a bottom tab bar. */
+  :root {
+    --tabbar: calc(62px + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom: var(--tabbar);
+  }
+  html {
+    scroll-padding-bottom: calc(var(--tabbar) + 12px);
+  }
+  .wrap {
+    width: min(94%, 680px);
+  }
+  .top {
+    height: 62px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  nav {
+    position: fixed;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--tabbar);
+    padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+      max(6px, env(safe-area-inset-left));
+    gap: 0;
+    justify-content: space-around;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px #10302a14;
+  }
+  nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 62px;
+    flex-direction: column;
+    gap: 3px;
+    font-size: var(--text-xs);
+    letter-spacing: -0.1px;
+  }
+  /* Each tab icon sits in a pill-sized box; the active one fills with --accent-soft. */
+  nav svg {
+    width: 54px;
+    height: 30px;
+    padding: 4px 16px;
+    border-radius: 15px;
+    transition: background-color var(--dur) var(--ease);
+  }
+  nav [aria-current] svg {
+    stroke-width: 2.3;
+    background: var(--accent-soft);
+  }
+  /* The pill alone marks the active tab; the desktop underline is not repeated here. */
+  nav [aria-current]:after {
+    display: none;
+  }
+  nav button:active svg {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .toastRegion {
+    bottom: calc(var(--tabbar) + 14px);
+  }
+  /* The open search list may reach the tab bar on short screens; keep it on top. */
+  .results {
+    z-index: 10;
+  }
+  .location {
+    margin: 20px auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .location p {
+    font-size: var(--text-sm);
+    margin-top: 4px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .searchWrap {
+    width: 100%;
+  }
+  .search,
+  .locate {
+    height: 48px;
+  }
+  .locate {
+    width: 48px;
+  }
+  /* 16px text inputs: iOS Safari zooms the page when a smaller input gets focus. */
+  .search input,
+  .modalBody form input,
+  .reportBar input {
+    font-size: var(--text-lg);
+  }
+  /* One column: the column wrappers dissolve so order can interleave the cards. */
+  .grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .col {
+    display: contents;
+  }
+  .col > :last-child {
+    flex-grow: 0;
+  }
+  .grid > .current,
+  .current {
+    min-height: 326px;
+  }
+  .advisorySlot {
+    order: 1;
+  }
+  .hourly,
+  .skHourly {
+    order: 2;
+  }
+  .daily,
+  .skDaily {
+    order: 3;
+  }
+  .map:not(.expanded),
+  .skMap {
+    min-height: 0;
+    height: 320px;
+    order: 4;
+  }
+  .details,
+  .skDetails {
+    order: 5;
+  }
+  .airSlot {
+    order: 6;
+  }
+  .shortcuts,
+  .skShortcuts {
+    order: 7;
+  }
+  .skHero {
+    min-height: 326px;
+  }
+  /* Touch targets of at least 44px */
+  .icon,
+  .title button,
+  .range button,
+  .savedPlace .coords .icon {
+    width: 44px;
+    height: 44px;
+  }
+  .search button {
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+  }
+  .title button + button {
+    margin-left: -8px;
+  }
+  .tabs button,
+  .hourly .tabs button {
+    height: 36px;
+  }
+  .link {
+    min-height: 44px;
+  }
+  .mapButton {
+    min-width: 40px;
+    height: 40px;
+  }
+  .zoom button {
+    min-width: 40px;
+    height: 40px;
+  }
+  .menu button {
+    min-height: 44px;
+  }
+  .search kbd {
+    display: none;
+  }
+  .stats span {
+    gap: 7px;
+    font-size: var(--text-sm);
+  }
+  .stats b {
+    font-size: 17px;
+  }
+  .hourly .tabs button {
+    padding: 0 11px;
+  }
+  .hour b {
+    font-size: var(--text-sm);
+  }
+  .day > button {
+    grid-template-columns: 1.3fr 36px 1fr 0.7fr 2.2fr 0.75fr 13px;
+    font-size: var(--text-md);
+    gap: 10px;
+    height: 50px;
+  }
+  .reportStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .reportBar label,
+  .reportBar > span {
+    margin-left: 0;
+  }
+  .reportBar {
+    gap: 12px;
+  }
+  .expanded {
+    height: max(410px, calc(100dvh - 325px));
+  }
+  .detailGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .top {
+    height: 58px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand img {
+    width: 36px;
+    margin-right: 5px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools .tabs {
+    padding: 3px;
+  }
+  .tools .tabs button {
+    width: 38px;
+    height: 34px;
+    font-size: var(--text-sm);
+  }
+  .title {
+    gap: 7px;
+  }
+  .title > svg {
+    width: 23px;
+    height: 26px;
+  }
+  .title h1 {
+    margin-right: auto;
+  }
+  .location {
+    margin: 16px auto;
+    gap: 14px;
+  }
+  .location p {
+    font-size: var(--text-xs);
+    gap: 7px;
+  }
+  .searchWrap {
+    gap: 8px;
+  }
+  .search {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .card:not(.map) {
+    padding: 16px;
+  }
+  :root {
+    --gap: 14px;
+  }
+  .current,
+  .card,
+  .sk {
+    border-radius: 16px;
+  }
+  .grid > .current,
+  .current,
+  .skHero {
+    min-height: 285px;
+  }
+  .current {
+    padding: 17px 18px 0;
+    background-position: 60% center;
+  }
+  .stats {
+    margin: 0 -18px;
+    padding: 14px 0;
+  }
+  .current h2 {
+    font-size: var(--text-sm);
+    gap: 7px;
+  }
+  .current h2 i {
+    width: 6px;
+    height: 6px;
+  }
+  .currentTop button {
+    font-size: var(--text-xs);
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .currentTop button svg {
+    width: 12px;
+  }
+  .temp {
+    margin-left: -2px;
+    gap: 3px;
+  }
+  .temp strong {
+    font-size: 63px;
+    letter-spacing: -3px;
+  }
+  .temp span {
+    font-size: 29px;
+    margin-top: 6px;
+  }
+  .temp svg {
+    width: 56px;
+    height: 56px;
+    margin-left: 5px;
+  }
+  .feels {
+    font-size: var(--text-sm);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .feels b {
+    font-size: 17px;
+  }
+  .extremes {
+    font-size: var(--text-sm);
+    margin-top: 8px;
+  }
+  .stats div {
+    padding: 0 2px;
+  }
+  .stats span {
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    gap: 4px;
+    flex-direction: column;
+  }
+  .stats span svg {
+    width: 17px;
+  }
+  .stats b {
+    font-size: var(--text-md);
+  }
+  h2 {
+    font-size: var(--text-lg);
+    gap: 8px;
+  }
+  h2 svg {
+    width: 18px;
+  }
+  .head {
+    min-height: 30px;
+  }
+  .hourly .head {
+    display: block;
+  }
+  .hourly .tabs {
+    margin-top: 14px;
+  }
+  .hourly .tabs button {
+    flex: 1;
+  }
+  .range {
+    font-size: var(--text-xs);
+  }
+  .hour div span {
+    font-size: var(--text-sm);
+  }
+  .hour div span:after {
+    width: 6px;
+    height: 6px;
+  }
+  .hour b,
+  .hour small {
+    font-size: var(--text-xs);
+    gap: 1px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .hour small svg {
+    width: 10px;
+  }
+  .hour .weatherIcon {
+    width: 26px;
+    height: 26px;
+  }
+  .hour {
+    gap: 6px;
+  }
+  .plot {
+    margin: 0 -9px;
+  }
+  .day > button {
+    grid-template-columns: 1.25fr 30px 1fr 0.65fr 1.5fr 0.7fr 13px;
+    gap: 6px;
+    font-size: var(--text-sm);
+  }
+  .day small {
+    font-size: var(--text-xs);
+    gap: 2px;
+  }
+  .detailGrid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+  }
+  .savedGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .modalBody {
+    padding: 16px;
+  }
+  .reportStats span {
+    font-size: var(--text-xs);
+    gap: 4px;
+  }
+  .reportStats strong {
+    font-size: 21px;
+  }
+  .reportStats {
+    gap: 8px;
+  }
+  .reportBar {
+    display: grid;
+  }
+  .reportBar .tabs button {
+    flex: 1;
+  }
+  .reportBar label {
+    font-size: var(--text-sm);
+  }
+  .reportTitle h2 {
+    font-size: 19px;
+  }
+  .reportTitle {
+    margin: 16px 0;
+  }
+  th,
+  td {
+    padding: 10px 5px;
+    font-size: var(--text-xs);
+  }
+  .mapButton {
+    font-size: var(--text-xs);
+    padding: 0 9px;
+  }
+  footer {
+    font-size: var(--text-xs);
+  }
+  .marker b {
+    font-size: var(--text-xs);
+  }
+}
+@media (max-width: 365px) {
+  nav button {
+    font-size: var(--text-xs);
+    letter-spacing: -0.3px;
+  }
+  .search {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .day > button {
+    gap: 3px;
+  }
+  .hour b,
+  .hour small {
+    letter-spacing: -0.5px;
+  }
+  .stats b {
+    font-size: var(--text-xs);
+  }
+  .current h2 {
+    font-size: var(--text-xs);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .spin {
+    animation-duration: 2.6s !important;
+  }
+  .sk:after {
+    display: none;
+  }
+  .marker:hover span,
+  .primary:active,
+  .secondary:active,
+  .icon:active,
+  .tabs button:active,
+  .link:active,
+  .menu button:active {
+    transform: none;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+  :root {
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+  }
+  body {
+    padding-bottom: 0;
+  }
+  header,
+  footer,
+  .skip,
+  .searchWrap,
+  .title button,
+  .reportBar,
+  .reportTitle .actions,
+  .offline,
+  .toastRegion {
+    display: none;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .location {
+    margin: 0 0 4mm;
+  }
+  .title:before {
+    content: 'NaijaSky';
+    font-size: 17pt;
+    font-weight: bold;
+    color: #08765c;
+    margin-right: 10px;
+  }
+  h1 {
+    font-size: 17pt;
+  }
+  .location p {
+    display: none;
+  }
+  .reports.card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .reportTitle {
+    margin: 8px 0;
+  }
+  .reportTitle h2 {
+    font-size: 14pt;
+  }
+  .reportStats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .reportStats > div {
+    padding: 4px;
+    border: 1px solid #aaa;
+  }
+  .reportStats strong {
+    font-size: 13pt;
+  }
+  .reportStats span {
+    font-size: 9pt;
+  }
+  .reports .narrative,
+  .reports .source {
+    font-size: 9pt;
+    margin: 8px 0;
+    line-height: 1.35;
+  }
+  .tableWrap {
+    overflow: visible;
+  }
+  th,
+  td {
+    font-size: 9pt;
+    padding: 3px 6px;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,717 @@
+/* Report additions. Loaded after style.css and layout.css (which hold the themed base report
+   styles), so equal specificity wins here; .reports only scopes generic class names. */
+
+/* Bar: three labelled questions (type, period, dates) aligned on their controls */
+.reports .reportBar {
+  align-items: flex-end;
+  gap: 14px 24px;
+}
+.reportBar .barGroup {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.reports .reportBar .barLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.reports .reportBar > span {
+  align-self: flex-end;
+  line-height: 38px;
+}
+.reportBar .dateRange {
+  margin-left: auto;
+  flex: none;
+}
+.reportBar .rangeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.reportBar .stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.reports .reportBar input {
+  margin: 0;
+  min-height: 41px;
+  font-variant-numeric: tabular-nums;
+}
+.reportBar .step {
+  width: 41px;
+  height: 41px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.reportBar .step svg {
+  width: 20px;
+}
+.reportBar .previous {
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .reportBar .step {
+    width: 44px;
+    height: 44px;
+  }
+  .reports .reportBar input {
+    min-height: 44px;
+  }
+}
+.reportBar .previous[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.reports .actions {
+  flex-wrap: wrap;
+}
+.reports .exportNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -10px 0 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.reports .exportNote:empty {
+  display: none;
+}
+.reports .exportNote svg {
+  flex: none;
+  color: var(--accent);
+}
+.reports .exportNote b {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.reports p.headline {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.reports .narrative .caveat {
+  color: var(--muted);
+}
+.reportTitle > div:first-child {
+  min-width: 0;
+}
+.reportStats > div {
+  align-content: start;
+  min-width: 0;
+}
+.reportStats strong {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.reportStats small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.reports .reportNotice,
+.reports .compare {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.reports .reportNotice {
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+}
+.reports .reportNotice svg {
+  color: var(--warn);
+  margin-top: 3px;
+}
+.reports .compare {
+  margin: 16px 0 0;
+  background: var(--surface-2);
+}
+.reports .compare svg {
+  color: var(--accent);
+  margin-top: 3px;
+}
+.reports .compare b {
+  font-weight: 680;
+}
+.copyFallback {
+  display: grid;
+  gap: 8px;
+  margin: -8px 0 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.copyFallback textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.copyFallback button {
+  justify-self: start;
+}
+
+/* Table: row headers keep the old first-column look */
+.reports tbody th {
+  background: none;
+  color: var(--ink);
+  font-size: inherit;
+  text-align: left;
+  font-weight: 650;
+}
+.reports tbody th small {
+  color: var(--muted);
+  font-weight: 560;
+  font-size: 0.92em;
+}
+.reports thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.reports tr.missing td {
+  color: var(--muted);
+}
+.reports .tableWrap:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+/* The table fits every width from 320 px, so the wrapper need not scroll and the header row
+   can stick to the top of the window while a 30-day table scrolls past. */
+.reports .tableWrap {
+  overflow: visible;
+}
+.reports thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px var(--line);
+}
+.reports td.peak {
+  font-weight: 750;
+  color: var(--ink);
+}
+.reports td.peak.hot {
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+}
+.reports td.peak.wet {
+  background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Chart */
+.reportChart {
+  margin: 0 0 22px;
+  padding: 16px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.reportChart figcaption,
+.chartLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.chartLabel {
+  margin: 14px 0 8px;
+}
+.chartLabel span + span {
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 12px;
+}
+.reportChart .key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 560;
+  font-size: 12px;
+}
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--warn);
+}
+.swatch.low {
+  margin-left: 8px;
+  border-top: 2px dashed var(--accent);
+}
+.chartArea {
+  position: relative;
+}
+.chartRow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+.chartRow.temps,
+.chartRow.rain {
+  margin: 8px 0 6px;
+}
+.chartRow.temps .plot {
+  height: 160px;
+}
+.chartRow.rain .plot {
+  height: 58px;
+}
+.reportChart .plot {
+  position: relative;
+}
+.reportChart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.reportChart .grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.reportChart .band {
+  fill: var(--warn);
+  opacity: 0.12;
+}
+.reportChart polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.reportChart .high {
+  stroke: var(--warn);
+}
+.reportChart .low {
+  stroke: var(--accent);
+  stroke-dasharray: 5 4;
+}
+.reportChart .axis {
+  position: relative;
+}
+.reportChart .axis span {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.reportChart .bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.reportChart .bars span {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+}
+.reportChart .bars i {
+  width: min(100%, 22px);
+  background: var(--info);
+  border-radius: 3px 3px 0 0;
+}
+.reportChart .plot em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.reportChart .dates {
+  position: relative;
+  height: 34px;
+  margin-top: 6px;
+}
+.reportChart .dates span {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.reportChart .hits {
+  position: absolute;
+  inset: 0 0 40px 34px;
+  pointer-events: auto;
+  display: flex;
+}
+.reportChart .hits div {
+  flex: 1;
+  position: relative;
+  border-radius: 6px;
+}
+.reportChart .hits div:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.reportChart .tip {
+  display: none;
+  position: absolute;
+  top: -6px;
+  z-index: 2;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.reportChart .tip b {
+  display: block;
+}
+.reportChart .hits .start .tip {
+  left: 0;
+}
+.reportChart .hits .end .tip {
+  right: 0;
+}
+.reportChart .hits div:hover .tip,
+.reportChart .hits div.on .tip {
+  display: block;
+}
+.reportChart .hits div {
+  cursor: pointer;
+}
+.reportChart .hits div.on {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+/* A pinned day keeps the only tooltip; hovering others just highlights them */
+.reportChart .hits.pinned div:hover:not(.on) .tip {
+  display: none;
+}
+.reportChart:focus {
+  outline: none;
+}
+.reportChart:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.reportChart .guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--muted);
+  pointer-events: none;
+}
+.reportChart .dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  transform: translate(-50%, -50%);
+  background: var(--warn);
+  pointer-events: none;
+}
+.reportChart .dot.low {
+  background: var(--accent);
+}
+.reportChart .dot.picked {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 1px var(--ink-2);
+}
+.reportChart .peakLabel {
+  --x: -50%;
+  --y: calc(-100% - 7px);
+  position: absolute;
+  transform: translate(var(--x), var(--y));
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--warn);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.reportChart .peakLabel.low {
+  color: var(--accent-ink);
+}
+.reportChart .peakLabel.below {
+  --y: 7px;
+}
+.reportChart .peakLabel.first {
+  --x: 2px;
+}
+.reportChart .peakLabel.last {
+  --x: calc(-100% - 2px);
+}
+/* No rain at all: a slim strip instead of an empty 58 px panel */
+.chartArea.dry .chartLabel {
+  align-items: center;
+  margin: 12px 0 6px 34px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.chartLabel .noRain {
+  color: var(--muted);
+  font-weight: 560;
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  /* Once the bar wraps, the date controls start their own line at the left */
+  .reportBar .dateRange {
+    margin-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  /* Compact bar: type and period side by side, then the dates; the stepper input fills its
+     row. 16 px inputs stop iOS from zooming on focus. */
+  .reports .reportBar {
+    gap: 12px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reportBar .dateRange,
+  .reports .reportBar > span {
+    grid-column: 1 / -1;
+  }
+  .reports .reportBar > span {
+    line-height: 1.4;
+  }
+  .reportBar .rangeRow {
+    display: grid;
+  }
+  .reportBar .stepper input {
+    flex: 1;
+    min-width: 0;
+  }
+  .reports .reportBar input {
+    font-size: 16px;
+  }
+  .reportBar .previous {
+    width: 100%;
+  }
+  .reports p.headline {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .reports .exportNote {
+    margin-top: -4px;
+    font-size: 12px;
+  }
+  .chartArea.dry .chartLabel {
+    margin-left: 28px;
+  }
+  .reportChart {
+    padding: 12px 10px 4px;
+    margin: 0 -4px 18px;
+  }
+  .chartRow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .reportChart .axis span {
+    right: 5px;
+    font-size: 11px;
+  }
+  .reportChart .dates span {
+    font-size: 11px;
+  }
+  .reportChart .hits {
+    inset: 0 0 40px 28px;
+  }
+  /* All exports share one row of smaller buttons, so the report starts on the first screen */
+  .reports .actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .reports .actions button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .reportStats small {
+    font-size: 11px;
+  }
+  .reports .compare,
+  .reports .reportNotice {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .reports .actions svg {
+    display: none;
+  }
+  /* Two tab groups share a row on a 320 px screen */
+  .reports .reportBar .tabs button {
+    min-width: 0;
+    padding: 0 6px;
+  }
+  /* Column headings may wrap so all five columns fit a 320px screen */
+  .reports thead th {
+    white-space: normal;
+  }
+  .reports tbody th small {
+    display: none;
+  }
+}
+
+@media print {
+  .copyFallback,
+  .reports .exportNote,
+  .reportChart .hits,
+  .reportChart .guide,
+  .reportChart .dot.picked {
+    display: none;
+  }
+  .reports thead th {
+    position: static;
+    box-shadow: none;
+  }
+  .reports p.headline {
+    margin: 6px 0;
+    font-size: 11pt;
+    color: #000;
+  }
+  .reports .narrative .caveat {
+    color: #333;
+  }
+  .reports td.peak.hot,
+  .reports td.peak.wet {
+    background: none;
+    text-decoration: underline;
+  }
+  .reportChart .peakLabel,
+  .reportChart .peakLabel.low {
+    background: #fff;
+    color: #000;
+    font-size: 7pt;
+  }
+  .reportChart .dot,
+  .reportChart .dot.low {
+    background: #000;
+    border-color: #fff;
+  }
+  .chartArea.dry .chartLabel {
+    background: none;
+    padding: 0;
+  }
+  .chartLabel .noRain {
+    color: #333;
+  }
+  .reports .reportNotice,
+  .reports .compare {
+    background: none;
+    border: 1px solid #999;
+    padding: 4px 8px;
+    margin: 6px 0;
+    font-size: 9pt;
+    color: #000;
+  }
+  .reportStats small {
+    font-size: 8pt;
+    color: #333;
+  }
+  .reportStats > div {
+    background: none;
+  }
+  .reportStats span,
+  .reportStats strong,
+  .reports p.narrative {
+    color: #000;
+  }
+  .reportChart {
+    break-inside: avoid;
+    margin: 8px 0;
+    padding: 6px 8px 0;
+    border-color: #999;
+    color: #333;
+    font-size: 8pt;
+  }
+  .reportChart figcaption,
+  .chartLabel {
+    color: #000;
+    font-size: 9pt;
+    margin-bottom: 4px;
+  }
+  .chartLabel {
+    margin-top: 6px;
+  }
+  .chartRow.temps .plot {
+    height: 110px;
+  }
+  .chartRow.rain .plot {
+    height: 40px;
+  }
+  .reportChart .dates {
+    height: 26px;
+    margin-top: 3px;
+  }
+  .reportChart .high,
+  .reportChart .low {
+    stroke: #000;
+  }
+  .swatch {
+    border-top-color: #000;
+  }
+  .swatch.low {
+    border-top-color: #000;
+  }
+  .reportChart .band {
+    fill: #000;
+    opacity: 0.08;
+  }
+  .reportChart .grid line {
+    stroke: #ccc;
+  }
+  .reportChart .bars i {
+    background: #888;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .reports thead th {
+    background: none;
+    color: #000;
+    border-bottom: 1px solid #000;
+  }
+  .reports tbody th,
+  .reports td {
+    color: #000;
+  }
+}

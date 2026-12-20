@@ -1,0 +1,431 @@
+/* Overview cards. Shared rules live in style.css and layout.css; selectors here are
+   slightly more specific where they refine those. Colours come from theme variables. */
+.dashSr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.current .glance {
+  margin: 12px 0 2px;
+  max-width: 56ch;
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+/* Long conditions such as "Thunderstorms with hail" wrap instead of pushing "Feels like" out. */
+.current .feels {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+/* Saved (not live) weather: a quiet pill in place of the green live dot. */
+.current .savedPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 12.5px;
+  font-weight: 640;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+/* The pill is wider than the live dot: on a small phone the Updated button may take the next
+   line rather than both breaking into two lines each. */
+.current .currentTop {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.current .currentTop button {
+  white-space: nowrap;
+}
+.current .savedPill svg {
+  width: 13px;
+  height: 13px;
+  color: inherit;
+  opacity: 0.85;
+}
+/* The golden-hour photo is tinted for rain and storms (slate) and at night (deep blue). */
+.current[data-sky='wet'] {
+  --sky: #18263799;
+}
+.current[data-sky='night'] {
+  --sky: #0a143080;
+}
+.current .stats b small {
+  font: inherit;
+}
+.current .stats b em {
+  font-style: normal;
+}
+
+/* Hourly chart */
+.graph .nightBand {
+  fill: var(--ink);
+  fill-opacity: 0.045;
+}
+.graph .gridLine,
+.graph .midnight {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+}
+.graph .gridLine {
+  stroke: var(--line);
+  stroke-dasharray: 5 6;
+}
+.graph .midnight {
+  stroke: var(--muted);
+  stroke-opacity: 0.55;
+  stroke-dasharray: 3 4;
+}
+.graph .trend {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.7;
+  vector-effect: non-scaling-stroke;
+}
+.plot .hour .dayMark {
+  position: absolute;
+  left: 5px;
+  bottom: 3px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 720;
+  color: var(--muted);
+}
+.plot .hour .bar {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  width: min(22px, 46%);
+  transform: translateX(-50%);
+  border-radius: 5px 5px 2px 2px;
+  background: var(--info);
+  opacity: 0.8;
+}
+.rainPlot .hour div span {
+  transform: translate(-50%, -24px);
+}
+.rainPlot .hour div span:after,
+.plot .hour div .gap:after {
+  display: none;
+}
+.plot .hour div .gap {
+  color: var(--muted);
+}
+/* Only the live hour is highlighted; later pages start with an ordinary hour. */
+.plot .hour:first-of-type:not(.now) b {
+  color: inherit;
+  font-weight: 620;
+}
+.plot .hour:first-of-type:not(.now) div span:after {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.plot .hour.now div span:after,
+.plot .hour:not(.now):hover div span:after,
+.plot .hour:not(.now):focus-visible div span:after {
+  background: var(--accent);
+  border-color: var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.plot .hour:focus-visible {
+  outline-offset: -2px;
+}
+.plot .hour small.gust svg {
+  color: var(--muted);
+}
+/* Sideways swipes reach the page script; vertical ones still scroll and pinch still zooms. */
+.plot {
+  touch-action: pan-y pinch-zoom;
+}
+/* Only the contents slide in; the buttons themselves stay put so taps land where expected. */
+.plot .hour > *,
+.plot .graph {
+  animation: hourIn 0.24s var(--ease, ease-out);
+}
+@keyframes hourIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide, 0));
+  }
+}
+/* The caption wraps before it can run into the page number. */
+.hourly .range {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.hourly .range > span {
+  flex: 1 1 14ch;
+  min-width: 0;
+}
+.hourly .range > div {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+/* A page with no rain at all: the caption says so and the rows of zeros are hidden. */
+.rainPlot.dry .hour div span,
+.rainPlot.dry .hour small {
+  visibility: hidden;
+}
+.hourly .pageNo {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-right: 2px;
+}
+.hourly .range .nowBtn {
+  width: auto;
+  padding: 0 12px;
+  border-radius: 999px;
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+.hourly .hourEmpty,
+.daily .dayEmpty {
+  color: var(--muted);
+  padding: 30px 0;
+  text-align: center;
+}
+.hourNav {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hourNav button {
+  flex: 1;
+  gap: 4px;
+}
+
+.daily .weekSum {
+  margin: -2px 0 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+/* An open day: the row and its details share one tinted panel. */
+.day.open {
+  margin: 0 -10px;
+  padding: 0 10px 10px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--surface-2);
+  border-bottom-color: transparent;
+}
+.day.open .info {
+  margin: 0;
+  background: var(--surface);
+}
+.day.open > button b {
+  color: var(--accent-ink);
+}
+/* Daily rows: bars share one 14-day scale and are coloured cool to warm. */
+.day .track i:not(.nowDot) {
+  background: linear-gradient(90deg, #58a8e4, #ffcf51 55%, #f5803a);
+}
+.day .track .nowDot {
+  top: 50%;
+  right: auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+/* The drop and percentage never wrap apart; the amount sits under the percentage. */
+.day > button small {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  row-gap: 1px;
+  line-height: 1.2;
+}
+.day > button small .rainMm {
+  grid-column: 2;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--info);
+  white-space: nowrap;
+}
+
+/* Details: sun path and captions */
+.sunPath {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  margin-top: 18px;
+  padding: 14px 20px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.sunPath > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sunPath .horizon {
+  stroke: var(--muted);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+}
+.sunPath .arc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-opacity: 0.5;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 5;
+}
+.sunPath .arcDone {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sunPath .sunDot {
+  fill: var(--warn);
+  stroke: var(--surface-2);
+  stroke-width: 3;
+}
+.sunPath .sunDot.down {
+  fill: var(--muted);
+}
+.sunPath p {
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -0.2px;
+  margin-bottom: 10px;
+}
+.sunTimes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.sunTimes span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sunTimes svg {
+  color: var(--accent);
+}
+.sunTimes b {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.details .detailGrid {
+  margin-top: 22px;
+}
+.details .detailGrid > div {
+  align-content: start;
+}
+.detailGrid small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: -2px;
+}
+.detailGrid small + small {
+  margin-top: -5px;
+}
+
+@media (max-width: 560px) {
+  .current .glance {
+    font-size: 12.5px;
+    margin-top: 9px;
+  }
+  /* Labels may wrap to two lines; the values still start on one shared row. */
+  .current .stats {
+    grid-template-rows: auto auto;
+    row-gap: 6px;
+  }
+  .current .stats > div {
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 6px;
+  }
+  .current .stats b {
+    margin-top: 0;
+  }
+  .plot .hour .dayMark {
+    font-size: 9px;
+    left: 3px;
+  }
+  .plot .hour .bar {
+    width: 48%;
+  }
+  .sunPath {
+    gap: 16px;
+    padding: 12px 14px;
+  }
+}
+@media (max-width: 480px) {
+  .sunPath {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .sunPath > svg {
+    max-width: 200px;
+  }
+  .sunTimes {
+    justify-content: center;
+    gap: 8px 16px;
+  }
+  .sunTimes span {
+    justify-content: center;
+  }
+}
+@media (max-width: 380px) {
+  /* The condition takes its own line, so a long one never strands the divider. */
+  .current .feels b {
+    flex-basis: 100%;
+  }
+  .current .feels em {
+    display: none;
+  }
+  /* "4 · Moderate" does not fit a quarter of a small phone: the word goes below. */
+  .current .stats b small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 620;
+  }
+  .current .stats b em {
+    display: none;
+  }
+  .current .savedPill {
+    font-size: 11.5px;
+    gap: 5px;
+    padding: 3px 9px 3px 7px;
+  }
+}
+@media (max-width: 365px) {
+  /* Eight columns of "100%" no longer fit beside the drop icon. */
+  .plot .hour small svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plot .hour > *,
+  .plot .graph {
+    animation: none;
+  }
+}

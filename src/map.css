@@ -1,0 +1,328 @@
+/* Map additions. Loaded after style.css and layout.css, so equal specificity wins here.
+   Tiles stay light in both themes, so markers keep light colours; floating controls follow
+   the page theme. */
+.mapButton,
+.pick,
+.map .legend,
+.layers .menu {
+  background: var(--surface);
+  color: var(--ink);
+}
+.layers .menu {
+  width: 180px;
+  border-color: var(--line);
+}
+.layers .menu button span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.layers .menu button span svg {
+  color: var(--muted);
+}
+.layers .menu button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.layers .menu button:hover,
+.layers .menu button:focus-visible {
+  background: var(--accent-soft);
+}
+.zoom {
+  bottom: 26px;
+}
+.zoom button:first-child:not(:nth-last-child(2)) {
+  margin-bottom: 6px;
+}
+.leaf:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* Marker colour ring encodes the active layer; the printed value carries the number */
+.marker:not(.active) span {
+  background: #fff;
+  color: #182e2c;
+  box-shadow:
+    0 0 0 2.5px var(--ring, transparent),
+    0 2px 7px #172d2733;
+}
+.marker b {
+  color: #182e2c;
+  background: #ffffffd9;
+  border-radius: 6px;
+  padding: 0 5px;
+  line-height: 1.45;
+}
+.marker:focus-visible {
+  outline: none;
+}
+/* The surface halo keeps the focus ring visible on the light tiles in the dark theme too */
+.marker:focus-visible span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2.5px var(--ring, transparent),
+    0 0 0 7px var(--surface);
+}
+
+/* Legend (scoped: the class name is generic). One line of name and range over the bar */
+.map .legend {
+  position: absolute;
+  left: 12px;
+  bottom: 24px;
+  min-width: 176px;
+  padding: 8px 10px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow:
+    0 2px 7px #172d2724,
+    0 0 0 1px #283d3709;
+}
+.map .legend .between {
+  gap: 10px;
+}
+.map .legend b {
+  font-weight: 700;
+  font-size: 12px;
+}
+.map .legend .between > span {
+  color: var(--muted);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.map .legend i {
+  position: relative;
+  display: block;
+  height: 8px;
+  margin: 6px 0 3px;
+  border-radius: 4px;
+}
+.map .legend u {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 14px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--surface);
+}
+.map .legend .ends {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Pick bar: the View button, then where the point is and its weather; a point outside
+   Nigeria gets the warning colours instead. */
+.pick {
+  align-items: stretch;
+  max-width: min(calc(100% - 80px), 400px);
+  border-radius: var(--radius-sm, 10px);
+}
+.pick .pickMain {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  position: relative;
+  min-width: 0;
+  padding: 7px 2px 7px 12px;
+}
+/* The View button is a short text row; its target covers both lines of the bar */
+.pick .pickMain button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.pick .pickMain button {
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0;
+  font-size: 13px;
+  text-align: left;
+  color: var(--accent);
+}
+.pick .pickInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pick .pickInfo span {
+  padding: 0;
+  color: inherit;
+}
+.pick .pickInfo .pickNow {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.pick > button:last-child {
+  align-self: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: var(--muted);
+}
+.pick.invalid {
+  background: var(--warn-soft);
+  box-shadow:
+    0 2px 7px #172d2724,
+    inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent);
+}
+.pickBad {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 10px 2px 10px 12px;
+  color: var(--warn);
+  font-weight: 700;
+}
+.pick.invalid > button:last-child {
+  color: var(--warn);
+}
+
+/* Full map on wide screens: the four layers as a visible segmented row instead of the menu */
+.layerRow {
+  display: none;
+}
+@media (min-width: 900px) {
+  .map.expanded .layers {
+    display: none;
+  }
+  .map.expanded .layerRow {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-sm, 10px);
+    background: var(--surface);
+    box-shadow:
+      0 2px 7px #172d2724,
+      0 0 0 1px #283d3709;
+  }
+}
+.layerRow button {
+  height: 33px;
+  padding: 0 12px 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.layerRow button svg {
+  color: var(--muted);
+}
+.layerRow button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.layerRow button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .layerRow button:hover:not([aria-pressed='true']) {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+}
+.layerRow button:active,
+.mapButton:active {
+  background: var(--surface-2);
+}
+
+/* Touch screens: 44px targets for the floating map buttons */
+@media (pointer: coarse) {
+  .mapButton,
+  .zoom button {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+/* Touch hint and errors */
+.mapHint {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--toast);
+  color: var(--on-toast);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-lg);
+}
+/* Dark theme: the pill sits on light tiles, so give it an edge and a deeper shadow */
+@media screen {
+  [data-theme='dark'] .mapHint {
+    border: 1px solid var(--field);
+    box-shadow:
+      0 0 0 3px #0000004d,
+      var(--shadow-lg);
+  }
+}
+.mapError {
+  top: 62px;
+  bottom: auto;
+  left: 16px;
+  border-radius: 8px;
+  padding: 5px 9px;
+  color: var(--warn);
+  background: var(--warn-soft);
+  box-shadow: 0 2px 7px #172d2724;
+}
+@media (max-width: 560px) {
+  .map .legend {
+    min-width: 0;
+    left: 10px;
+    bottom: 22px;
+    padding: 6px 9px 5px;
+  }
+  .map .legend .between {
+    gap: 8px;
+  }
+  .map .legend i {
+    margin-top: 5px;
+  }
+  .pick {
+    left: 10px;
+  }
+}
+@media print {
+  .map .legend,
+  .zoom,
+  .layerRow,
+  .mapHint {
+    display: none;
+  }
+}
+/* Dark theme: dim the bright tiles only; markers, legend and controls keep their contrast. */
+@media screen {
+  [data-theme='dark'] .leaf .leaflet-tile-pane {
+    filter: saturate(0.6) hue-rotate(22deg) brightness(0.72) contrast(1.08);
+  }
+}
+/* Phones: the full map ends above the bottom tab bar, so its legend and attribution show. */
+@media (max-width: 820px) {
+  .map.expanded {
+    height: max(360px, calc(100dvh - var(--tabbar, 64px) - 300px));
+  }
+}

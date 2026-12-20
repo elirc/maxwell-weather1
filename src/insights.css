@@ -1,0 +1,519 @@
+/* Sized by its grid column (about 300-800px), not the viewport. */
+.insight {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.insight p {
+  line-height: 1.5;
+}
+.insCount {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  background: var(--surface-2, #f2f6f5);
+  border-radius: 20px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.insSr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.insNote {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+}
+.insQuiet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px 0;
+}
+.insQuiet svg {
+  width: 19px;
+  color: var(--accent);
+}
+.advList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+/* Severity colours encode data and carry their own text colour, so they work on any surface. */
+.adv {
+  --sev: #2e6fdb;
+  --sev-ink: #fff;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--surface-2, #f5f9f7);
+  border-left: 4px solid var(--sev);
+}
+.adv.watch {
+  --sev: #e8a317;
+  --sev-ink: #2a1800;
+}
+.adv.warning {
+  --sev: #d92d20;
+}
+/* One row on a wide card; on a narrow one the title drops below the severity and time. The
+   title's button stretches over the whole row, so the row is the click target. */
+.advHead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px auto minmax(0, 1fr) 16px;
+  grid-template-areas:
+    'icon sev when when'
+    'icon title title chev';
+  align-items: center;
+  gap: 2px 10px;
+}
+.adv .advHead {
+  padding: 7px 10px 7px 8px;
+}
+.advIcon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--sev);
+  background: color-mix(in srgb, var(--sev) 16%, transparent);
+}
+.advIcon svg {
+  width: 17px;
+  height: 17px;
+}
+.adv h3 {
+  grid-area: title;
+  margin: 0;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.advToggle {
+  display: inline;
+  text-align: left;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+.advToggle:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0 var(--radius-sm, 10px) var(--radius-sm, 10px) 0;
+  transition: background-color 0.16s;
+}
+.adv .advToggle:focus-visible {
+  outline: none;
+  background: none;
+  box-shadow: none;
+}
+.adv .advToggle:focus-visible:after {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .adv .advToggle:hover:not(:disabled) {
+    color: var(--ink);
+  }
+  .advToggle:hover:after {
+    background: color-mix(in srgb, var(--sev) 7%, transparent);
+  }
+}
+.advToggle:active:after {
+  background: color-mix(in srgb, var(--sev) 12%, transparent);
+}
+.advSev {
+  grid-area: sev;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--sev);
+  color: var(--sev-ink);
+  white-space: nowrap;
+}
+.insRetry {
+  margin: -6px 0 14px;
+  min-height: 40px;
+}
+/* Wraps rather than truncates on narrow cards: "Today, Wed, Fri" must stay readable */
+.advWhen {
+  grid-area: when;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.advChevron {
+  grid-area: chev;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 0.18s var(--ease, ease);
+}
+.adv.open .advChevron {
+  transform: rotate(180deg);
+}
+.adv:not(.open) .advMore {
+  display: none;
+}
+.adv .advMore {
+  padding: 0 12px 9px 46px;
+}
+.adv p {
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.adv .advTip {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.advTip svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--accent);
+}
+@container (min-width: 520px) {
+  .advHead {
+    grid-template-columns: 28px auto minmax(0, 1fr) auto 16px;
+    grid-template-areas: 'icon sev title when chev';
+  }
+  .adv .advHead {
+    padding: 8px 14px 8px 9px;
+  }
+  .advWhen {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+.advCalm {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--accent-soft, #ecf8f3);
+}
+.advCalm > svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+.advCalm b {
+  font-size: 15px;
+  color: var(--ink);
+}
+.advCalm p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.aqNow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.aqBadge {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  background: var(--aq, var(--surface-2));
+  color: var(--aq-ink, var(--ink));
+}
+.aqBadge b {
+  font-size: 30px;
+  font-weight: 760;
+  letter-spacing: -1.2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.aqBadge small {
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.aqLabel {
+  display: block;
+  font-size: 17px;
+  font-weight: 730;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+.aqNow p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.aqStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--surface-2, #f5f9f7);
+}
+.aqStats div {
+  padding: 11px 12px;
+  min-width: 0;
+}
+.aqStats div + div {
+  border-left: 1px solid var(--line);
+}
+.aqStats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.aqStats dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.aqStats small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* Six equal US AQI bands with a marker at the current value */
+.aqScale {
+  margin-top: -4px;
+}
+.aqStrip {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+.aqStrip i {
+  flex: 1;
+  background: var(--aq);
+  border-radius: 2px;
+}
+.aqStrip i:first-child {
+  border-radius: 4px 2px 2px 4px;
+}
+.aqStrip i:nth-child(6) {
+  border-radius: 2px 4px 4px 2px;
+}
+.aqStrip b {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 16px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.aqEdges {
+  position: relative;
+  height: 15px;
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.aqEdges span {
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%);
+}
+.aqDust {
+  display: flex;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--line);
+}
+.aqDust svg {
+  width: 19px;
+  height: 19px;
+  color: var(--warn, #b7791f);
+  margin-top: 1px;
+}
+.aqBars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 46px;
+  border-bottom: 1px solid var(--line);
+}
+/* Reference line at AQI 100 over the bars, with its value on a surface chip at the right. */
+.aqRef {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  border-top: 1.5px dashed var(--ink);
+  opacity: 0.75;
+  pointer-events: none;
+}
+/* The bars and axis leave a gutter on the right so the label never covers a bar. */
+.aqBars,
+.aqAxis {
+  margin-right: 30px;
+}
+.aqRef small {
+  position: absolute;
+  right: -30px;
+  bottom: -8px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--surface);
+}
+.aqBars i {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--aq);
+}
+/* US AQI categories (EPA hues). Fills keep at least 2:1 against both surfaces (3:1 from
+   "Unhealthy" up) and carry a text colour with at least 4.5:1 on the fill. */
+.aq0 {
+  --aq: #2f9e50;
+  --aq-ink: #04210d;
+}
+.aq1 {
+  --aq: #d4a300;
+  --aq-ink: #2b2200;
+}
+.aq2 {
+  --aq: #ea6a1a;
+  --aq-ink: #2a1000;
+}
+.aq3 {
+  --aq: #d7263d;
+  --aq-ink: #fff;
+}
+.aq4 {
+  --aq: #8344b8;
+  --aq-ink: #fff;
+}
+.aq5 {
+  --aq: #7a1d38;
+  --aq-ink: #fff;
+}
+/* Dark surfaces: softer yellow and green, and lighter red, purple and maroon so every level
+   keeps at least 3:1 against both surfaces. */
+@media screen {
+  [data-theme='dark'] .aq0 {
+    --aq: #3da35d;
+  }
+  [data-theme='dark'] .aq1 {
+    --aq: #c4a032;
+    --aq-ink: #251d00;
+  }
+  [data-theme='dark'] .aq2 {
+    --aq: #e2752f;
+  }
+  [data-theme='dark'] .aq3 {
+    --aq: #ec5a5a;
+    --aq-ink: #2b0306;
+  }
+  [data-theme='dark'] .aq4 {
+    --aq: #a678d8;
+    --aq-ink: #1d0b2b;
+  }
+  [data-theme='dark'] .aq5 {
+    --aq: #bd4a74;
+  }
+}
+.aqAxis {
+  position: relative;
+  height: 18px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.aqAxis span {
+  position: absolute;
+  top: 3px;
+}
+.aqAxis span + span {
+  transform: translateX(-50%);
+}
+.aqAxis span + span:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  height: 4px;
+  border-left: 1px solid var(--muted);
+}
+.aqTrend p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+@container (max-width: 400px) {
+  .adv h3 {
+    font-size: 14px;
+  }
+  .adv .advMore {
+    padding-left: 12px;
+  }
+  .aqBadge {
+    width: 66px;
+    height: 66px;
+    border-radius: 15px;
+  }
+  .aqBadge b {
+    font-size: 25px;
+  }
+  .aqStats div {
+    padding: 9px;
+  }
+  .aqStats dd {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .insight .spin {
+    animation: none;
+  }
+  .advChevron,
+  .advToggle:after {
+    transition: none;
+  }
+}

@@ -1,0 +1,362 @@
+/* App shell additions: welcome strip, saved-place switcher, nearest-town hint, settings groups
+   and the saved page extras. Loaded after layout.css and before the component stylesheets. */
+
+/* Date line: the "Near <town>" hint may push it onto two lines on small phones. */
+.location p {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.location .near {
+  color: var(--ink-2);
+  font-weight: 620;
+}
+
+/* --- First-run welcome --- */
+.welcome {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 20px;
+  padding: 14px 12px 14px 18px;
+  border-radius: var(--radius-md, 14px);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--ink);
+  animation: welcomeIn 0.25s var(--ease, ease-out);
+}
+@keyframes welcomeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.welcome .welcomeIcon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.welcome p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: var(--text-md, 14px);
+  color: var(--ink);
+}
+.welcome b {
+  font-weight: 720;
+}
+.welcome .welcomeProblem {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--warn);
+  color: var(--ink);
+  font-weight: 620;
+}
+.welcomeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.welcomeActions button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+.welcome .welcomeClose {
+  width: 44px;
+  height: 44px;
+  color: var(--ink-2);
+}
+
+/* --- Saved-place switcher --- */
+.quickPlaces {
+  display: flex;
+  gap: 8px;
+  /* The padding leaves room for the 4 px focus ring, which overflow would otherwise clip. */
+  margin: -9px -5px 21px;
+  padding: 5px;
+  scroll-padding-inline: 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--field) transparent;
+}
+.quickPlaces button {
+  flex: 0 0 auto;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 650;
+  font-size: var(--text-sm, 13px);
+  box-shadow: var(--shadow);
+  scroll-snap-align: start;
+}
+.quickPlaces button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quickPlaces svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.quickPlaces button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+.quickPlaces button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .quickPlaces button:hover:not([aria-pressed='true']) {
+    border-color: var(--field);
+    color: var(--ink);
+  }
+}
+.quickPlaces button:active {
+  transform: translateY(1px);
+}
+
+/* --- Settings --- */
+.settingGroup + .settingGroup {
+  margin-top: 6px;
+}
+.settingGroup h3 {
+  margin: 14px 0 0;
+  padding-bottom: 8px;
+  font-size: var(--text-xs, 12px);
+  font-weight: 720;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.settingGroup .setting {
+  min-height: 64px;
+  padding: 12px 0;
+}
+.setting > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.setting small {
+  font-size: var(--text-xs, 12px);
+  font-weight: 550;
+  color: var(--muted);
+}
+.setting .secondary {
+  min-height: 44px;
+}
+.setting input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  margin: 11px;
+}
+.modalBody .about {
+  margin: 14px 0 0;
+}
+
+/* --- Saved page --- */
+.savedPlace.isHere {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    var(--shadow);
+}
+.savedPlace .hereBadge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-style: normal;
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.emptyActions button {
+  min-height: 44px;
+}
+.saveHere {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  border-style: dashed;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.saveHere > svg {
+  color: var(--accent);
+}
+.saveHere p {
+  margin: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.saveHere b {
+  color: var(--ink);
+}
+.saveHere button {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+@media (max-width: 820px) {
+  .welcome {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    margin-top: -4px;
+  }
+  .welcomeActions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .welcome .welcomeClose {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    margin: -6px 0;
+  }
+  .welcomeActions button {
+    flex: 1 1 150px;
+  }
+  .quickPlaces {
+    margin: -7px -5px 17px;
+  }
+}
+@media (max-width: 560px) {
+  .welcome {
+    gap: 10px 12px;
+    padding: 12px 8px 12px 14px;
+  }
+  .welcome p {
+    font-size: var(--text-sm, 13px);
+  }
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .welcome .welcomeIcon {
+    display: none;
+  }
+  .welcome .welcomeClose {
+    grid-column: 2;
+  }
+  .quickPlaces {
+    margin: -5px -14px 15px;
+    padding: 5px 14px;
+    scroll-padding-inline: 14px;
+  }
+  .quickPlaces button {
+    max-width: 180px;
+  }
+  /* Compact on phones: one row, with search as a quiet link since the search box sits above. */
+  .welcomeActions {
+    align-items: center;
+    gap: 2px 6px;
+  }
+  .welcomeActions button.primary {
+    flex: 1 1 auto;
+  }
+  .welcomeActions button.secondary {
+    flex: 0 1 auto;
+    padding: 0 8px;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .welcomeActions button.secondary svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome {
+    animation: none;
+  }
+  .quickPlaces {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .welcome,
+  .quickPlaces {
+    display: none;
+  }
+}
+/* The "/" shortcut needs a keyboard; touch-first devices do not get the hint. */
+@media (pointer: coarse) {
+  .kbdHint {
+    display: none;
+  }
+}
+
+/* --- Active warnings, one line under the title --- */
+.warnChip {
+  display: flex;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: -8px 0 18px;
+  padding: 0 14px 0 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--danger) 11%, var(--surface));
+  color: var(--ink);
+  font-size: var(--text-sm, 13px);
+  font-weight: 600;
+  text-align: left;
+}
+.warnChip span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.warnChip b {
+  font-weight: 760;
+}
+.warnChip svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--danger);
+}
+.warnChip svg:last-child {
+  width: 16px;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .warnChip:hover {
+    border-color: var(--danger);
+  }
+}
+@media (max-width: 820px) {
+  .warnChip {
+    margin: -6px 0 16px;
+  }
+}
+@media print {
+  .warnChip {
+    display: none;
+  }
+}
