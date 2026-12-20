@@ -349,7 +349,9 @@ if (import.meta.main ?? process.argv[1] === fileURLToPath(import.meta.url)) {
   const dev = process.argv.includes('--dev')
   let frontend
   if (dev) {
-    const { createServer } = await import('vite')
+    // Named indirectly so serverless bundlers do not package the dev-only Vite dependency.
+    const devServer = 'vite'
+    const { createServer } = await import(devServer)
     const vite = await createServer({ server: { middlewareMode: true }, appType: 'spa' })
     frontend = vite.middlewares
   }
